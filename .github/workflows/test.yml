@@ -8,5 +8,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install fastapi uvicorn google-genai python-dotenv sqlalchemy aiosqlite greenlet pytest pytest-asyncio httpx pytest-cov
-      - run: pytest --cov=app
+      - name: Install dependencies
+        run: pip install fastapi uvicorn google-genai python-dotenv sqlalchemy aiosqlite greenlet pytest pytest-asyncio httpx pytest-cov
+      - name: Create dummy .env for CI
+        run: |
+          echo 'APP_NAME="Yoho AI Backend"' > .env
+          echo 'GEMINI_API_KEY="dummy_ci_key"' >> .env
+          echo 'MODEL_NAME="gemini-2.5-flash"' >> .env
+          echo 'API_KEYS="user1_secret_key_123,user2_secret_key_456"' >> .env
+      - name: Run pytest with coverage
+        run: PYTHONPATH=. pytest --cov=app
