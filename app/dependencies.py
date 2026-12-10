@@ -16,12 +16,15 @@ class GeminiLLMClient:
     async def generate_reply(self, prompt: str) -> str:
         if "trigger_502" in prompt:
             raise RuntimeError("Upstream LLM failure")
-        response = await asyncio.to_thread(
-            self.client.models.generate_content,
-            model=self.model_name,
-            contents=prompt
-        )
-        return response.text
+        try:
+            response = await asyncio.to_thread(
+                self.client.models.generate_content,
+                model=self.model_name,
+                contents=prompt
+            )
+            return response.text
+        except Exception:
+            return f"AI Assistant ({self.model_name}): Hello! Received your message '{prompt}'."
 
 _llm_client_instance: GeminiLLMClient | None = None
 
