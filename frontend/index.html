@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>CORS Test</title></head>
+<body>
+  <h2>CORS Test</h2>
+  <button onclick="testApi()">Call /health</button>
+  <pre id="out"></pre>
+  <script>
+    async function testApi() {
+      try {
+        const res = await fetch("http://127.0.0.1:8000/health");
+        const data = await res.json();
+        document.getElementById("out").innerText = "SUCCESS: " + JSON.stringify(data);
+      } catch (err) {
+        document.getElementById("out").innerText = "CORS BLOCKED ERROR: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
