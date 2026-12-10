@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install fastapi uvicorn google-genai python-dotenv sqlalchemy aiosqlite pytest pytest-asyncio httpx pytest-cov
+      - run: pip install fastapi uvicorn google-genai python-dotenv sqlalchemy aiosqlite greenlet pytest pytest-asyncio httpx pytest-cov
       - run: pytest --cov=app
